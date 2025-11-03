@@ -1,0 +1,307 @@
+:root {
+  --verde: #00aa55;          /* Verde neon principal */
+  --verde-claro: #00cc66;    /* Verde neon mais claro para hover */
+  --vermelho: #cc0000;       /* Vermelho para alertas/excluir */
+  --vermelho-claro: #ff3333; /* Vermelho mais claro para hover */
+  --fundo: #0f0f0f;          /* Fundo escuro da página */
+  --texto: #f5f5f5;          /* Cor do texto principal */
+  --tabela-fundo: #1b1b1b;   /* Fundo da tabela */
+  --tabela-linha: #151515;   /* Fundo das linhas pares da tabela */
+  --sombra-neon: #00ffaa;    /* Cor da sombra/neon */
+}
+
+/* Reset e corpo da página */
+body {
+  font-family: Arial, sans-serif;  /* Fonte principal */
+  background-color: var(--fundo);  /* Fundo preto escuro */
+  color: var(--texto);             /* Texto branco */
+  margin: 0;                        /* Remove margens padrão */
+  padding: 40px 20px;               /* Espaçamento interno */
+  display: flex;                    /* Flexbox para layout */
+  flex-direction: column;           /* Elementos em coluna */
+  align-items: center;              /* Centraliza horizontalmente */
+  min-height: 100vh;                /* Ocupa altura total da tela */
+  box-sizing: border-box;           /* Inclui padding no tamanho total */
+}
+
+/* Títulos */
+h1, h2 {
+  text-align: center;                     /* Centraliza o texto */
+  text-shadow: 0 0 5px var(--verde);     /* Sombra verde neon */
+  margin-bottom: 20px;                    /* Espaço abaixo do título */
+  font-weight: 600;                       /* Negrito médio */
+}
+
+/* Formulário */
+form#formProduto {
+  display: flex;                   /* Flexbox */
+  flex-direction: column;          /* Itens em coluna */
+  gap: 15px;                       /* Espaçamento entre elementos */
+  width: 320px;                     /* Largura fixa do formulário */
+  margin-bottom: 40px;             /* Espaço abaixo do formulário */
+}
+
+/* Inputs e botão do formulário */
+form#formProduto input,
+form#formProduto button {
+  padding: 12px;                   /* Espaçamento interno */
+  border-radius: 6px;              /* Bordas arredondadas */
+  border: 1px solid #333;          /* Borda escura */
+  background-color: #111;          /* Fundo escuro do input */
+  color: #fff;                      /* Texto branco */
+  font-size: 16px;                 /* Tamanho da fonte */
+  box-sizing: border-box;          /* Padding incluído na largura */
+  transition: all 0.3s;            /* Transição suave de efeitos */
+}
+
+/* Foco nos inputs */
+form#formProduto input:focus {
+  border-color: var(--sombra-neon);    /* Borda verde neon */
+  outline: none;                        /* Remove contorno padrão */
+  box-shadow: 0 0 8px #00ffaaaa;       /* Sombra verde neon ao redor */
+}
+
+/* Botão do formulário */
+form#formProduto button {
+  background-color: var(--verde);      /* Verde neon */
+  border: none;                        /* Sem borda */
+  font-weight: 600;                     /* Negrito */
+  cursor: pointer;                     /* Cursor de mão */
+}
+
+/* Hover do botão do formulário */
+form#formProduto button:hover {
+  background-color: var(--verde-claro); /* Verde mais claro */
+  transform: scale(1.05);              /* Aumenta levemente */
+}
+
+/* Tabela */
+table#tabela {
+  width: 600px;                          /* Largura fixa */
+  max-width: 100%;                        /* Responsiva */
+  border-collapse: collapse;             /* Remove espaçamento entre células */
+  text-align: left;                       /* Texto à esquerda */
+  box-shadow: 0 0 20px var(--sombra-neon)33; /* Sombra verde neon translúcida */
+  border-radius: 8px;                     /* Bordas arredondadas */
+  overflow: hidden;                       /* Esconde estouros */
+  background-color: var(--tabela-fundo);  /* Fundo da tabela */
+}
+
+/* Cabeçalho da tabela */
+table#tabela thead tr { 
+  background-color: var(--verde);         /* Fundo verde neon */
+}
+table#tabela thead th {
+  padding: 14px 20px;                     /* Espaçamento interno */
+  color: #fff;                             /* Texto branco */
+  text-transform: uppercase;              /* Letras maiúsculas */
+  letter-spacing: 1px;                    /* Espaço entre letras */
+  font-weight: 600;                        /* Negrito */
+}
+
+/* Linhas da tabela */
+table#tabela tbody tr:nth-child(even) { 
+  background-color: var(--tabela-linha);  /* Fundo das linhas pares */
+}
+table#tabela tbody tr:hover { 
+  background-color: #1f1f1f;             /* Linha mais clara ao passar o mouse */
+  transition: background-color 0.3s;      /* Suaviza a transição */
+}
+table#tabela tbody td { 
+  padding: 12px 20px; 
+  border-bottom: 1px solid #333;          /* Linha separadora */
+}
+
+/* Botões gerais */
+button, #botao {
+  border-radius: 6px;                     /* Bordas arredondadas */
+  font-weight: 600;                        /* Negrito */
+  cursor: pointer;                         /* Cursor de mão */
+  transition: all 0.3s;                    /* Transição suave */
+}
+
+/* Botão principal/link */
+#botao {
+  background-color: #0091aa;              /* Azul/verde neon */
+  padding: 12px 24px;
+  font-size: 18px;
+  color: #fff;
+  display: inline-block;
+}
+#botao:hover { 
+  background-color: #00b2d1; 
+  transform: scale(1.05); 
+}
+#botao a { 
+  color: inherit;                        /* Herda cor do botão */
+  text-decoration: none;                 /* Remove sublinhado */
+  display: block;                        /* Ocupa todo o botão */
+}
+
+/* Modal */
+#modal {
+  display: none;                          /* Inicialmente oculto */
+  position: fixed;                        /* Fixo na tela */
+  z-index: 1000;                           /* Sobre outros elementos */
+  left: 0; top: 0;
+  width: 100%; height: 100%;              
+  background-color: rgba(0,0,0,0.6);      /* Fundo semitransparente */
+  justify-content: center;                /* Centraliza horizontalmente */
+  align-items: center;                    /* Centraliza verticalmente */
+}
+
+#modal .conteudo {
+  background: #000;                        /* Fundo preto */
+  padding: 20px;                           
+  border-radius: 8px;                      
+  width: 300px;                            
+  border: 2px solid var(--verde);         /* Bordas verde neon */
+  box-shadow: 0 0 15px var(--verde), 0 0 25px var(--verde); /* Sombra neon */
+  color: #fff;                             /* Texto branco */
+}
+
+#modal input { 
+  width: 100%; padding: 8px; margin: 6px 0; box-sizing: border-box; 
+}
+
+#modal button {
+  padding: 10px 18px;
+  border-radius: 6px;
+  border: none;
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+  margin: 8px 6px 0 0;
+  transition: all 0.3s;
+}
+
+/* Botões do modal */
+#modal button.salvar { 
+  background-color: var(--verde); color: #fff; 
+}
+#modal button.salvar:hover { 
+  background-color: var(--verde-claro); transform: scale(1.05); 
+}
+
+#modal button.cancelar { 
+  background-color: var(--vermelho); color: #fff; 
+}
+#modal button.cancelar:hover { 
+  background-color: var(--vermelho-claro); transform: scale(1.05); 
+}
+
+/* Botões de ação (Excluir / Atualizar) */
+button.acao { 
+  background-color: #aaa700; 
+  padding: 8px 14px; 
+  font-size: 14px; 
+  margin: 0 4px; 
+  color: #fff; 
+}
+button.acao:hover { 
+  background-color: #c0ce01; 
+  transform: scale(1.05); 
+}
+button.excluir { 
+  background-color: var(--vermelho); 
+}
+button.excluir:hover { 
+  background-color: var(--vermelho-claro); 
+}
+
+ body {
+      font-family: Arial, sans-serif;
+      background: linear-gradient(135deg, #007bff, #00c3ff);
+      color: #fff;
+      text-align: center;
+      margin: 0;
+      padding: 0;
+    }
+
+    header {
+      background-color: rgba(0, 0, 0, 0.2);
+      padding: 20px 0;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.3);
+    }
+
+    header h1 {
+      font-size: 2em;
+      margin: 0;
+    }
+
+    .container {
+      margin-top: 60px;
+      max-width: 800px;
+      margin-left: auto;
+      margin-right: auto;
+      padding: 20px;
+    }
+
+    p {
+      font-size: 1.1em;
+      line-height: 1.6;
+    }
+
+    .botoes {
+      margin-top: 40px;
+      display: flex;
+      justify-content: center;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+
+    .botao {
+      background-color: #fff;
+      color: #007bff;
+      padding: 15px 30px;
+      border-radius: 8px;
+      font-size: 1em;
+      text-decoration: none;
+      font-weight: bold;
+      transition: all 0.3s ease;
+    }
+
+    .botao:hover {
+      background-color: #007bff;
+      color: #fff;
+      transform: scale(1.05);
+    }
+
+    footer {
+      margin-top: 60px;
+      padding: 15px;
+      background-color: rgba(0, 0, 0, 0.15);
+      font-size: 0.9em;
+    }
+  .btn-voltar {
+    display: inline-block;
+    background-color: #000;        /* fundo preto */
+    color: #00ff80;                /* texto verde */
+    border: 2px solid #00ff80;     /* borda verde */
+    padding: 10px 20px;
+    border-radius: 6px;
+    text-decoration: none;
+    font-weight: bold;
+    transition: all 0.3s ease;
+  }
+
+  .btn-voltar:hover {
+    background-color: #00ff80;     /* inverte as cores ao passar o mouse */
+    color: #000;
+  }
+  .btn-criar {
+    display: inline-block;
+    background-color: #000;        /* fundo preto */
+    color: #00ff80;                /* texto verde */
+    border: 2px solid #00ff80;     /* borda verde */
+    padding: 10px 20px;
+    border-radius: 6px;
+    text-decoration: none;
+    font-weight: bold;
+    transition: all 0.3s ease;
+  }
+
+  .btn-criar:hover {
+    background-color: #00ff80;     /* inverte cores ao passar o mouse */
+    color: #000;
+  }

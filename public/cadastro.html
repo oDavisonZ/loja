@@ -1,0 +1,37 @@
+<!DOCTYPE html> <!-- Define que o documento é HTML5 -->
+<html lang="pt-br"> <!-- Define o idioma do documento como português do Brasil -->
+<head>
+  <meta charset="UTF-8"> <!-- Define a codificação de caracteres como UTF-8 -->
+  <title>Sistema de Cadastro de Produtos</title> <!-- Título da aba do navegador -->
+  <link rel="icon" type="image/png" href="https://cdn-icons-png.flaticon.com/512/263/263142.png"><!-- Define o ícone (favicon) que aparece na aba do navegador -->
+  <link rel="stylesheet" href="style.css"> <!-- Link para o arquivo CSS externo -->
+</head>
+<body>
+  <h1>Cadastro de Produtos</h1> <!-- Título principal da página -->
+
+  <!-- Formulário de cadastro de produtos -->
+  <form id="formProduto">
+    <input type="text" id="nome" placeholder="Nome do produto" required> 
+    <!-- Campo para o nome do produto. 'required' obriga o preenchimento -->
+
+    <input type="number" id="preco" placeholder="Preço" step="0.01" required> 
+    <!-- Campo para o preço do produto, permite números com 2 casas decimais -->
+
+    <input type="number" id="quantidade" placeholder="Quantidade" required> 
+    <!-- Campo para a quantidade do produto, apenas números inteiros -->
+
+    <button type="submit" id="botao">Cadastrar</button> 
+    <!-- Botão para enviar o formulário e cadastrar o produto -->
+  </form>
+
+  <p>
+    <button id="botao">
+      <a href="listar.html">➡ Ir para lista de produtos 🗒️</a> 
+      <!-- Botão com link para a página que lista os produtos -->
+    </button>
+  </p>
+  <!-- Mensagem de sucesso (inicialmente oculta) -->
+  <div id="mensagem-sucesso">✅ Produto cadastrado com sucesso!</div>
+  <script src="script.js"></script> <!-- Importa o arquivo JS externo que contém a lógica do formulário -->
+</body>
+</html>
